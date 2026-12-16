@@ -1,9 +1,9 @@
 {
  "name": "Meu Viveiro",
  "short_name": "Viveiro",
- "id": "./",
- "start_url": "./",
- "scope": "./",
+ "id": "/viveiro/",
+ "start_url": "/viveiro/",
+ "scope": "/viveiro/",
  "display": "standalone",
  "orientation": "portrait",
  "background_color": "#F5EBD6",
