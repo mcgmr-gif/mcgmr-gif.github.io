@@ -3,6 +3,6 @@
       "target": {
         "namespace": "android_app",
         "package_name": "io.github.mcgmr_gif.twa",
-        "sha256_cert_fingerprints": ["53:9E:D5:1E:F3:62:74:A7:1F:B2:E0:7D:7B:0E:74:DD:D6:85:4D:B1:B4:6F:5C:82:41:81:3B:FD:3B:92:FB:AB"]
+        "sha256_cert_fingerprints": ["11:3C:BD:07:83:93:59:3E:9D:7D:7C:F5:67:F5:E4:E8:3E:96:CC:DA:72:C9:25:D3:9E:F8:0A:BA:46:7A:7D:78"]
       }
     }]
