@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.mcgmr_gif.twa",
+        "sha256_cert_fingerprints": ["53:9E:D5:1E:F3:62:74:A7:1F:B2:E0:7D:7B:0E:74:DD:D6:85:4D:B1:B4:6F:5C:82:41:81:3B:FD:3B:92:FB:AB"]
+      }
+    }]
