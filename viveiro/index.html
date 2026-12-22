@@ -100,6 +100,10 @@ summary,input[type=file],html,body{-webkit-tap-highlight-color:transparent}summa
 .card.nk{display:block;cursor:pointer}.nt3{display:flex;align-items:flex-start;justify-content:space-between;gap:6px}.np{width:30%;text-align:center;display:flex;flex-direction:column;align-items:center}.nc{flex:1;text-align:center}.nsv{width:68px;height:42px;display:block;margin:0 auto}
 .er{display:flex;justify-content:space-between;align-items:center;margin-top:10px;gap:8px;padding-top:8px;border-top:1px solid #E6D4AE}.el,.eo{display:flex;flex-wrap:wrap;gap:4px 10px;align-items:center;font-size:14px;font-weight:700;color:#1E3A1E}.eo{justify-content:flex-end}.eg{width:12px;height:16px;vertical-align:-3px;margin-right:3px}
 #app .card button.tb:not(.p){padding:5px 12px;font-size:13px;margin-top:4px}
+.nk .np .av,.cs .av{width:64px;height:64px}.al{display:flex;align-items:center;gap:6px}.al .av{width:30px;height:30px;font-size:14px}
+.nlb{position:absolute;top:7px;left:7px;min-width:20px;height:20px;padding:0 3px;border-radius:7px;background:#6B3A10;color:#FBF3E0;font-style:normal;font-size:12px;font-weight:800;line-height:20px;text-align:center;z-index:2}.ft .nlb{top:3px;left:3px;min-width:16px;height:16px;line-height:16px;font-size:11px}.hw .nlb{min-width:24px;height:24px;line-height:24px}.gt.sl .nlb{display:none}
+.chr{display:flex;flex-wrap:wrap;align-items:flex-start;gap:8px;margin-top:8px}.chr>b{width:100%;font-size:13px}.chi{text-align:center;font-size:11px;color:var(--mu)}.chk{width:40px;height:40px;border-radius:50%;overflow:hidden;background:#C8D6A8;color:#1E3A1E;display:flex;align-items:center;justify-content:center;cursor:pointer}.chk img{width:100%;height:100%;object-fit:cover}.chk svg{width:60%;height:60%}
+#app .card button.chp:not(.p){width:40px;height:40px;padding:0;font-size:22px}
 </style></head><body>
 <h1>🐦 Meu Viveiro</h1><div id="app"></div><div id="m"></div><div id="t"></div>
 <nav id="nv"></nav>
@@ -142,16 +146,16 @@ function vAves(){
 var hs=[],cur=null;
 function nav(id){var b=B(id);if(!b)return;var c=cur;dFam(b);hs.push(c)}
 function bk(){var p=hs.pop();if(p&&B(p))dFam(B(p))}
-function ft(b,lab,s){var c=lab?'<div class="fc">'+lab+'</div>':'';if(!b)return'<div>'+c+'<div class="ft u">desconhecido'+(s?sbs(s):'')+'</div></div>';return'<div>'+c+'<div class="ft" onclick="nav(\''+b.id+'\')">'+(b.foto?'<img src="'+b.foto+'">':'<div class="ph2 pf">'+IC.p+'</div>')+sbs(sx(b))+'<div class="fa">'+(b.anilha?esc(b.anilha):'sem anilha')+'</div></div></div>'}
-function fsec(t,arr,vz){return'<div class="sec"><h3>'+t+' <span class="mu">('+arr.length+')</span></h3>'+(arr.length?'<div class="fr">'+arr.map(function(b){return ft(b,'')}).join('')+'</div>':'<span class="mu">'+vz+'</span>')+'</div>'}
+function ft(b,lab,s){var c=lab?'<div class="fc">'+lab+'</div>':'';if(!b)return'<div>'+c+'<div class="ft u">desconhecido'+(s?sbs(s):'')+'</div></div>';return'<div>'+c+'<div class="ft" onclick="nav(\''+b.id+'\')">'+(b.foto?'<img src="'+b.foto+'">':'<div class="ph2 pf">'+IC.p+'</div>')+sbs(sx(b))+nlb(nLet(b.id))+'<div class="fa">'+(b.anilha?esc(b.anilha):'sem anilha')+'</div></div></div>'}
+function fsec(t,arr,vz,ch){ch=ch||[];var q=arr.length+ch.length;return'<div class="sec"><h3>'+t+' <span class="mu">('+q+')</span></h3>'+(q?'<div class="fr">'+arr.map(function(b){return ft(b,'')}).join('')+ch.map(function(x){return'<div class="chi"><div class="chk" onclick="chOpen(\''+x.n.id+'\',\''+x.c.id+'\')">'+chPic(x.c)+'</div>Ninho '+esc(x.n.L)+'</div>'}).join('')+'</div>':'<span class="mu">'+vz+'</span>')+'</div>'}
 function dAve(id){if(Date.now()-lpT<700)return;if(selOn()){tgl(id);return}var a=B(id);if(!a)return;hs=[];dFam(a)}
 function dFam(a){cur=a.id;var id=a.id,p=B(a.pai),m=B(a.mae),fh=filhos(a.id),nt=S.aves.filter(function(x){return fh.some(function(f){return x.pai===f.id||x.mae===f.id})});
  var par=a.sold?(a.par||[]).map(function(x){return B(x)}).filter(Boolean):S.casais.filter(function(c){return c.m===id||c.f===id}).map(function(c){return B(c.m===id?c.f:c.m)}).filter(Boolean);
  var ir=S.aves.filter(function(x){return x.id!==id&&((a.pai&&x.pai===a.pai)||(a.mae&&x.mae===a.mae))});
  var av4=[[p&&B(p.pai),'Avô paterno'],[p&&B(p.mae),'Avó paterna'],[m&&B(m.pai),'Avô materno'],[m&&B(m.mae),'Avó materna']].filter(function(x){return x[0]});
- modal('<div style="text-align:center">'+'<div class="hw">'+(a.foto?'<img class="hb" src="'+a.foto+'" onclick="big()">':'<div class="hb pf">'+IC.p+'</div>')+sbs(sx(a))+'</div><h2 style="margin:8px 0 2px">'+sx(a)+' '+nm(a)+'</h2>'+(a.nome?'<div><b>'+esc(a.nome)+'</b></div>':'')+'<div class="mu">'+esc(a.esp||'')+(a.mut?' · '+esc(a.mut):'')+(a.nasc?(a.esp?' · ':'')+'nasc. '+esc(fN(a.nasc))+(idade(a.nasc)?' · '+idade(a.nasc):''):'')+'</div>'+(a.vd?'<div style="margin-top:6px"><span class="tag n">🏷️ À venda'+(a.vp?': '+esc(a.vp):'')+'</span></div>':'')+'</div><div style="height:10px"></div>'+
+ modal('<div style="text-align:center">'+'<div class="hw">'+(a.foto?'<img class="hb" src="'+a.foto+'" onclick="big()">':'<div class="hb pf">'+IC.p+'</div>')+sbs(sx(a))+nlb(nLet(a.id))+'</div><h2 style="margin:8px 0 2px">'+sx(a)+' '+nm(a)+'</h2>'+(a.anilha&&a.nome?'<div><b>'+esc(a.nome)+'</b></div>':'')+'<div class="mu">'+esc(a.esp||'')+(a.mut?' · '+esc(a.mut):'')+(a.nasc?(a.esp?' · ':'')+'nasc. '+esc(fN(a.nasc))+(idade(a.nasc)?' · '+idade(a.nasc):''):'')+'</div>'+(a.vd?'<div style="margin-top:6px"><span class="tag n">🏷️ À venda'+(a.vp?': '+esc(a.vp):'')+'</span></div>':'')+'</div><div style="height:10px"></div>'+
  '<div class="sec"><h3>👪 Pais</h3><div class="fr">'+ft(p,'Pai','♂')+ft(m,'Mãe','♀')+'</div></div>'+
- fsec('👫 Irmãos',ir,'nenhum')+fsec('💞 Par',par,'sem par')+fsec('🐣 Filhotes',fh,'nenhum')+fsec('🐥 Netos',nt,'nenhum')+
+ fsec('👫 Irmãos',ir,'nenhum',chAll().filter(function(x){return(a.pai&&x.c.m===a.pai)||(a.mae&&x.c.f===a.mae)}))+fsec('💞 Par',par,'sem par')+fsec('🐣 Filhotes',fh,'nenhum',chAll().filter(function(x){return x.c.m===id||x.c.f===id}))+fsec('🐥 Netos',nt,'nenhum')+
  (av4.length?'<div class="sec"><h3>🌳 Avós</h3><div class="fr">'+av4.map(function(x){return ft(x[0],x[1])}).join('')+'</div></div>':'')+
  
  (a.obs?'<div class="sec"><h3>📝 Observações</h3>'+esc(a.obs)+'</div>':'')+
@@ -179,17 +183,18 @@ function fAve(id){var a=id?B(id):{};tmp=a.foto||null;ED=mkED(a);
 function pic(inp){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){var k=Math.min(1,320/Math.max(i.width,i.height)),c=document.createElement('canvas');c.width=i.width*k;c.height=i.height*k;c.getContext('2d').drawImage(i,0,0,c.width,c.height);tmp=c.toDataURL('image/jpeg',.72);$('pv').outerHTML='<img id="pv" class="av big" src="'+tmp+'">'};i.src=r.result};r.readAsDataURL(f)}
 function sAve(id){var an=$('f_an').value.trim();var nv=readN();if(nv===null){toast('Data de nascimento inválida');return}if(!id&&!$('f_es').value){toast('Escolha a espécie');return}if(!an&&!tmp){toast('Preencha a anilha ou coloque uma foto');return}
  if(an&&S.aves.some(function(x){return x.id!==id&&(x.anilha||'').toLowerCase()===an.toLowerCase()})){toast('Essa anilha já existe');return}
+ if(id&&ED.par0&&ED.par!==ED.par0&&temCh(function(n,c){return(c.m===id&&c.f===ED.par0)||(c.f===id&&c.m===ED.par0)}))return;
  var o=id?B(id):{id:uid()};var c0=id?(o.anilha||o.nome||''):'';if(an!==c0){if(/\d/.test(an)){if(!o.anilha)o.nome='';o.anilha=an}else{o.nome=an;o.anilha=''}}o.anilha=o.anilha||'';o.nome=o.nome||'';o.sexo=$('f_sx').value;o.esp=$('f_es').value.trim();o.mut=gk({esp:o.esp})==='c'?$('f_mu').value.trim():'';o.nasc=nv;o.pai=$('f_pa').value||null;o.mae=$('f_ma').value||null;o.obs=$('f_ob').value.trim();o.foto=tmp;
  if(!id)S.aves.push(o);applyRel(o);save();closeM();render();toast('Salvo ✓')}
-function delAve(id){S.aves=S.aves.filter(function(a){return a.id!==id});S.aves.forEach(function(a){if(a.pai===id)a.pai=null;if(a.mae===id)a.mae=null});
+function delAve(id){if(temCh(function(n,c){return c.m===id||c.f===id}))return;chAll().forEach(function(x){if(x.c.m===id)x.c.m=null;if(x.c.f===id)x.c.f=null});S.aves=S.aves.filter(function(a){return a.id!==id});S.aves.forEach(function(a){if(a.pai===id)a.pai=null;if(a.mae===id)a.mae=null});
  var gone=S.casais.filter(function(c){return c.m===id||c.f===id}).map(function(c){return c.id});
  S.casais=S.casais.filter(function(c){return gone.indexOf(c.id)<0});S.ninhos=S.ninhos.filter(function(n){return gone.indexOf(n.c)<0});save();render()}
-function vCasais(){var h='<button class="p" style="width:100%;margin-bottom:10px" onclick="fCasal()">+ Formar casal</button>';
+function vCasais(){var h='<button class="p" style="width:100%;margin-bottom:10px" onclick="mapa()">Mapa de Mutação</button><button class="p" style="width:100%;margin-bottom:10px" onclick="fCasal()">+ Formar casal</button>';
  if(!S.casais.length)h+='<p class="mu">Nenhum casal ainda. Cadastre as aves primeiro e depois forme os casais.</p>';
- return h+S.casais.map(function(c){var m=B(c.m),f=B(c.f),fl=S.aves.filter(function(a){return a.pai===c.m&&a.mae===c.f});
-  return'<div class="card" style="display:block"><div style="display:flex;align-items:flex-start;justify-content:space-around;margin-bottom:8px"><div style="text-align:center">'+av(m)+'<div class="cl">'+esc(nn(m))+'</div></div><div class="ic" style="margin-top:12px">'+IC.h+'</div><div style="text-align:center">'+av(f)+'<div class="cl">'+esc(nn(f))+'</div></div></div>'+
-  (emNinho(c)?'<span class="tag n">🥚 Em ninho</span>':'')+'<span class="tag">'+fl.length+' filhote(s) cadastrado(s)</span>'+(fl.length?'<div class="mu">'+fl.map(nm).join(', ')+'</div>':'')+mutLine(c)+
-  '<div class="row" style="margin-top:8px"><button onclick="fNinho(null,\''+c.id+'\')">🥚 Ninho</button><button class="d" onclick="conf(\'Desfazer este casal?\',function(){S.casais=S.casais.filter(function(x){return x.id!==\''+c.id+'\'});S.ninhos=S.ninhos.filter(function(n){return n.c!==\''+c.id+'\'});save();render()})">Desfazer</button></div></div>'}).join('')}
+ return h+S.casais.map(function(c){var m=B(c.m),f=B(c.f),fl=S.aves.filter(function(a){return a.pai===c.m&&a.mae===c.f}),tot=fl.length+V().filter(function(a){return a.pai===c.m&&a.mae===c.f}).length+chAll().filter(function(x){return x.c.m===c.m&&x.c.f===c.f}).length;
+  return'<div class="card cs" style="display:block"><div style="display:flex;align-items:flex-start;justify-content:space-around;margin-bottom:8px"><div style="text-align:center">'+pf(m)+'<div class="cl">'+esc(nn(m))+'</div></div><div class="ic" style="margin-top:12px">'+IC.h+'</div><div style="text-align:center">'+pf(f)+'<div class="cl">'+esc(nn(f))+'</div></div></div>'+
+  (emNinho(c)?'<span class="tag n">🥚 Em ninho</span>':'')+'<span class="tag">Filhotes: '+tot+'</span>'+(fl.length?'<div class="mu">'+fl.map(nm).join(', ')+'</div>':'')+mutLine(c)+
+  '<div class="row" style="margin-top:8px"><button onclick="fNinho(null,\''+c.id+'\')">🥚 Ninho</button><button class="d" onclick="if(!temCh(function(n){return n.c===\''+c.id+'\'}))conf(\'Desfazer este casal?\',function(){S.casais=S.casais.filter(function(x){return x.id!==\''+c.id+'\'});S.ninhos=S.ninhos.filter(function(n){return n.c!==\''+c.id+'\'});save();render()})">Desfazer</button></div></div>'}).join('')}
 var SR={m:{h:'c_m',ph:'Buscar macho',f:function(a){return a.sexo==='M'||a.sexo==='?'}},f:{h:'c_f',ph:'Buscar fêmea',f:function(a){return a.sexo==='F'||a.sexo==='?'}},v:{h:'v_a',ph:'Buscar ave',f:function(a){return!a.vd}}};
 function lab(b){return b?(b.anilha||b.nome||'sem anilha'):''}
 function mt(a,t){t=String(t||'').toLowerCase().trim();return!t||((a.anilha||'')+' '+(a.nome||'')+' '+(a.esp||'')).toLowerCase().indexOf(t)>-1}
@@ -229,7 +234,8 @@ function espSelOld(v){var o=['Calopsita','Periquito','Canário'];if(v&&o.indexOf
 function dN(n){if(!n.d1)return-1;var p=n.d1.split('-'),t=new Date(+p[0],p[1]-1,+p[2]),d=new Date();d=new Date(d.getFullYear(),d.getMonth(),d.getDate());return Math.round((d-t)/864e5)}
 function ninSt(n){var d=dN(n);return d>=25?25:d>=18?18:0}
 function ninNm(n){var c=S.casais.find(function(x){return x.id===n.c});return c?nn(B(c.m))+' + '+nn(B(c.f)):'Ninho'}
-function ninAl(){return S.ninhos.filter(function(n){return n.on&&n.d1}).map(function(n){var st=ninSt(n);if(!st||n['s'+st])return'';return'<div class="alert"><b>'+st+' dias do 1º ovo</b> · '+esc(ninNm(n))+' <a class="l" onclick="ninOk(\''+n.id+'\','+st+')">OK</a></div>'}).join('')}
+function par(n){var c=S.casais.find(function(x){return x.id===n.c})||{};return[B(c.m),B(c.f)]}
+function ninAl(){return S.ninhos.filter(function(n){return n.on&&n.d1}).map(function(n){var st=ninSt(n);if(!st||n['s'+st])return'';var p=par(n);return'<div class="alert al">'+av(p[0])+av(p[1])+'<span><b>Ninho '+esc(n.L)+'</b> · '+st+' dias do 1º ovo <a class="l" onclick="ninOk(\''+n.id+'\','+st+')">OK</a></span></div>'}).join('')}
 function ninOk(id,st){var n=S.ninhos.find(function(x){return x.id===id});if(n){n['s'+st]=true;if(st===25)n.s18=true;save();render()}}
 function cntS(){return S.aves.length+S.casais.length+S.ninhos.length+V().length}
 function frCard(){var F=window.FR;if(!F||!F.on)return'';var h='<div class="card bk"><div class="bt">Amigos</div>';
@@ -245,8 +251,10 @@ function frAcc(k){var F=window.FR.inc[k];window._fi=F;modal('<h2>Aceitar convite
 function frOk(){var n=$('fr_n').value.trim();closeM();CLOUD.accept(window._fi.id,n||window._fi.from)}
 function ntCard(){var p=window.Notification?Notification.permission:'x',t=p==='granted'?'Ativadas':p==='denied'?'Bloqueadas nas configurações do celular':p==='default'?'Desativadas':'Indisponível neste aparelho';return'<div class="card bk"><div class="bt">Notificações</div><div class="mu">'+t+'</div>'+(p==='default'?'<button class="p" onclick="ntAsk()">Permitir notificações</button>':'')+'</div>'}
 function ntAsk(){Notification.requestPermission().then(function(){render()})}
-function ntShow(t,b){var o={body:b,icon:'icon-192.png',tag:t+b};try{if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){r.showNotification(t,o)}).catch(function(){try{new Notification(t,o)}catch(e){}});else new Notification(t,o)}catch(e){}}
-function ninNt(){var ch=false;S.ninhos.forEach(function(n){var st=n.on&&n.d1?ninSt(n):0;if(!st||n['p'+st])return;try{if(window.Notification&&Notification.permission==='granted'){ntShow('Ninho: '+st+' dias do 1º ovo',ninNm(n));n['p'+st]=true;if(st===25)n.p18=true;ch=true}}catch(e){}});if(ch)save()}
+function ntShow(t,b,ic){var o={body:b,icon:ic||'icon-192.png',tag:t+b};try{if(navigator.serviceWorker&&navigator.serviceWorker.ready)navigator.serviceWorker.ready.then(function(r){r.showNotification(t,o)}).catch(function(){try{new Notification(t,o)}catch(e){}});else new Notification(t,o)}catch(e){}}
+function ntPar(p,cb){var v=document.createElement('canvas');v.width=v.height=192;var x=v.getContext('2d'),q=2,fim=function(){if(!--q){var u;try{u=v.toDataURL('image/png')}catch(e){}cb(u)}};
+ p.forEach(function(a,i){var cx=i?142:50,put=function(im){x.save();x.beginPath();x.arc(cx,96,46,0,7);x.clip();x.fillStyle='#C8D6A8';x.fillRect(cx-46,50,92,92);if(im){var k=Math.min(im.width,im.height);x.drawImage(im,(im.width-k)/2,(im.height-k)/2,k,k,cx-46,50,92,92)}x.restore();fim()};if(a&&a.foto){var im=new Image();im.onload=function(){put(im)};im.onerror=function(){put()};im.src=a.foto}else put()})}
+function ninNt(){var ch=false;S.ninhos.forEach(function(n){var st=n.on&&n.d1?ninSt(n):0;if(!st||n['p'+st])return;try{if(window.Notification&&Notification.permission==='granted'){(function(t){ntPar(par(n),function(ic){ntShow(t,st+' dias do 1º ovo',ic)})})('Ninho '+n.L);n['p'+st]=true;if(st===25)n.p18=true;ch=true}}catch(e){}});if(ch)save()}
 function dd(id,opts,v){var lb=(opts.filter(function(o){return o[0]===v})[0]||opts[0])[1];return'<input type="hidden" id="'+id+'" value="'+esc(v)+'"><div class="dd"><div class="ddv" id="'+id+'_v" onclick="ddT2(\''+id+'\')">'+lb+'</div><div class="ddl" id="'+id+'_l">'+opts.map(function(o){return'<div class="ddo'+(o[0]===v?' on':'')+'" data-v="'+esc(o[0])+'" onclick="ddS2(this,\''+id+'\')">'+o[1]+'</div>'}).join('')+'</div></div>'}
 function ddT2(id){$(id+'_l').classList.toggle('open')}
 function ddS2(e,id){var DD=window.DDC&&DDC[id];$(id).value=e.getAttribute('data-v');$(id+'_v').innerHTML=e.innerHTML;[].forEach.call($(id+'_l').children,function(c){c.classList.toggle('on',c===e)});$(id+'_l').classList.remove('open');if(DD)DD()}
@@ -261,12 +269,39 @@ function sCasal(){var m=$('c_m').value,f=$('c_f').value;if(!m||!f||m===f){toast(
  S.casais.push({id:uid(),m:m,f:f});save();closeM();render();toast('Casal criado ✓')}
 function mutLine(c){var k={},r=[];S.aves.concat(V()).forEach(function(a){if(a.pai===c.m&&a.mae===c.f&&a.mut)String(a.mut).split(/[,;\/]+/).forEach(function(w){w=w.trim();var q=w.toLowerCase();if(w&&!k[q]){k[q]=1;r.push(w)}})});return r.length?'<div class="mu" style="font-size:12px;opacity:.75;margin-top:2px">Mutações dos filhotes: '+r.map(esc).join(', ')+'</div>':''}
 var DDC={};
+function chAll(){var r=[];S.ninhos.forEach(function(n){(n.ch||[]).forEach(function(c){r.push({c:c,n:n})})});return r}
+function nLet(id){var r=[];S.ninhos.forEach(function(n){if(!n.on)return;var c=S.casais.find(function(x){return x.id===n.c});if(c&&(c.m===id||c.f===id))r.push(n.L)});return r.join(' ')}
+function nlb(t){return t?'<i class="nlb">'+esc(t)+'</i>':''}
+function temCh(f){var t=S.ninhos.some(function(n){var c=S.casais.find(function(x){return x.id===n.c});return(n.ch||[]).length&&f(n,c||{})});if(t)toast('Libere ou mova os filhotes do ninho primeiro');return t}
+function vp(e,id){e.stopPropagation();var a=B(id);if(a){hs=[];dFam(a)}}
+function pf(a){return a?'<div onclick="vp(event,\''+a.id+'\')">'+av(a)+'</div>':av(a)}
+function chPic(c){return c.foto?'<img src="'+c.foto+'">':IC.p}
+function chDot(x){return'<div class="chi"><div class="chk" onclick="event.stopPropagation();chOpen(\''+x.n.id+'\',\''+x.c.id+'\')">'+chPic(x.c)+'</div>'+(x.c.o!==x.n.id?'↙'+esc(x.c.L):'')+'</div>'}
+function chRow(n){return'<div class="chr" onclick="event.stopPropagation()"><b>Filhotes</b>'+(n.ch||[]).map(function(c){return chDot({c:c,n:n})}).join('')+'<button class="chp" onclick="chAdd(\''+n.id+'\')">+</button></div>'}
+function chAdd(id){var n=ninById(id),g=trGroups(n);if(!g.length){toast('Este ninho não tem ovos');return}
+ modal('<h2>Qual ovo nasceu? · Ninho '+esc(n.L)+'</h2>'+g.map(function(x){return'<div class="sg" onclick="chBorn(\''+id+'\',\''+x.k+'\')">'+egg(x.k==='own'?'w':'y')+'<b>'+esc(x.t)+'</b></div>'}).join('')+'<div class="row"><button onclick="closeM()">Cancelar</button></div>')}
+function chBorn(id,k){var n=ninById(id),g=trGroups(n).filter(function(x){return x.k===k})[0];if(!g)return;var o=ninById(g.o),src=o||n,c=S.casais.find(function(x){return x.id===src.c})||{};
+ if(k!=='own'){n.rc[g.o]--;if(n.rc[g.o]<=0)delete n.rc[g.o]}
+ if(o)o.hn=(o.hn||0)+1;
+ var d=new Date();n.ch=n.ch||[];n.ch.push({id:uid(),o:g.o,L:o?o.L:'?',m:c.m||null,f:c.f||null,d:d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2),foto:null});save();closeM();render()}
+function chGet(nid,cid){var n=ninById(nid);return n&&(n.ch||[]).find(function(x){return x.id===cid})}
+function chOpen(nid,cid){var c=chGet(nid,cid);if(!c)return;var n=ninById(nid),d=S.ninhos.filter(function(x){return x.on&&x.id!==nid}),a="'"+nid+"','"+cid+"'";
+ modal('<h2>Filhote · Ninho '+esc(n.L)+(c.o!==nid?' ↙'+esc(c.L):'')+'</h2><div class="chk" style="width:96px;height:96px;margin:0 auto 10px" onclick="$(\'ch_f\').click()">'+chPic(c)+'</div><input id="ch_f" type="file" accept="image/*" onchange="chFoto(this,'+a+')">'+
+ (d.length?'<label>Mover para</label>'+dd('ch_d',[['','—']].concat(d.map(function(x){return[x.id,'Ninho '+esc(x.L)]})),''):'')+
+ '<div class="row" style="margin-top:12px"><button class="d" onclick="conf(\'Excluir filhote?\',function(){chDel('+a+')})">Excluir</button><button class="p" onclick="chFree('+a+')">Liberar</button></div><div class="row" style="margin-top:8px"><button onclick="closeM()">Fechar</button></div>');
+ DDC={ch_d:function(){chMove(nid,cid,$('ch_d').value)}}}
+function chDel(nid,cid){var n=ninById(nid);n.ch=n.ch.filter(function(x){return x.id!==cid});save();closeM();render()}
+function chMove(nid,cid,to){var c=chGet(nid,cid),t=ninById(to);if(!c||!t)return;t.ch=t.ch||[];t.ch.push(c);chDel(nid,cid);toast('Filhote movido ✓')}
+function chFoto(inp,nid,cid){var f=inp.files[0];if(!f)return;var r=new FileReader();r.onload=function(){var i=new Image();i.onload=function(){var k=Math.min(1,320/Math.max(i.width,i.height)),v=document.createElement('canvas');v.width=i.width*k;v.height=i.height*k;v.getContext('2d').drawImage(i,0,0,v.width,v.height);var c=chGet(nid,cid);if(!c)return;c.foto=v.toDataURL('image/jpeg',.72);save();render();chOpen(nid,cid)};i.src=r.result};r.readAsDataURL(f)}
+function chFree(nid,cid){var c=chGet(nid,cid);if(!c)return;var P=function(i){return B(i)||V().find(function(x){return x.id===i})||{}};
+ S.aves.push({id:c.id,anilha:'',nome:'',sexo:'?',esp:P(c.m).esp||P(c.f).esp||'',mut:'',nasc:c.d||'',pai:c.m,mae:c.f,obs:'',foto:c.foto||null});chDel(nid,cid);toast('Filhote liberado ✓')}
+function dN0(id){S.ninhos=S.ninhos.filter(function(x){return x.id!==id});save();closeM();render()}
 function ninById(id){return S.ninhos.find(function(x){return x.id===id})}
 function letterN(i){var t='';i++;while(i>0){var r=(i-1)%26;t=String.fromCharCode(65+r)+t;i=Math.floor((i-1)/26)}return t}
-function nextLetter(){var u={};S.ninhos.forEach(function(n){if(n.L)u[n.L]=1});for(var i=0;;i++){var l=letterN(i);if(!u[l])return l}}
-function ensureL(){var ch=false;S.ninhos.forEach(function(n){if(!n.L){n.L=nextLetter();ch=true}});return ch}
+function nextLetter(){var u={};S.ninhos.forEach(function(n){if(n.L)u[n.L]=1;(n.ch||[]).forEach(function(c){u[c.L]=1})});for(var i=0;;i++){var l=letterN(i);if(!u[l])return l}}
+function ensureL(){var ch=false;S.ninhos.forEach(function(n){if(!n.L){n.L=nextLetter();ch=true}if(n.fi>0){var c=S.casais.find(function(x){return x.id===n.c})||{};n.ch=n.ch||[];for(var i=0;i<n.fi;i++)n.ch.push({id:n.id+'f'+i,o:n.id,L:n.L,m:c.m||null,f:c.f||null,d:'',foto:null});n.fi=0;ch=true}});return ch}
 function ovOut(n){var t=0;S.ninhos.forEach(function(m){if(m.id!==n.id&&m.rc&&m.rc[n.id]>0)t+=m.rc[n.id]});return t}
-function ovOwn(n){return Math.max(0,(n.ov||0)-ovOut(n))}
+function ovOwn(n){return Math.max(0,(n.ov||0)-ovOut(n)-(n.hn||0))}
 function ovRec(n){var r=[];for(var k in (n.rc||{}))if(n.rc[k]>0){var o=ninById(k);r.push({o:k,L:o?o.L:'?',n:n.rc[k]})}return r.sort(function(a,b){return a.L<b.L?-1:1})}
 function ovCed(n){var r=[];S.ninhos.forEach(function(m){if(m.id!==n.id&&m.rc&&m.rc[n.id]>0)r.push({L:m.L,n:m.rc[n.id]})});return r.sort(function(a,b){return a.L<b.L?-1:1})}
 function phys(n){return ovRec(n).reduce(function(a,x){return a+x.n},ovOwn(n))}
@@ -277,12 +312,11 @@ function eggRow(n){var o=ovOwn(n),l='',x='';if(o>0)l+='<span>'+egg('w')+o+'</spa
 function vNinhos(){if(ensureL())save();var h='<button class="p" style="width:100%;margin-bottom:10px" onclick="fNinho()">+ Novo ninho</button>';
  if(!S.ninhos.length)h+='<p class="mu">Nenhum ninho registrado.</p>';
  return h+S.ninhos.map(function(n){var c=S.casais.find(function(x){return x.id===n.c}),m=c&&B(c.m),f=c&&B(c.f);
-  return'<div class="card nk" onclick="fNinho(\''+n.id+'\')"><div class="nt3"><div class="np">'+av(m)+'<div class="cl">'+esc(nn(m))+'</div></div><div class="nc">'+nestSvg(n.L)+'<div class="mu">'+(n.d1&&dN(n)>=0?'Dia '+dN(n)+' · ':'')+(n.on?'Ativo':'Encerrado')+'</div>'+(n.on?'<button class="tb" onclick="event.stopPropagation();trForm(\''+n.id+'\')">Transferir</button>':'')+'</div><div class="np">'+av(f)+'<div class="cl">'+esc(nn(f))+'</div></div></div>'+eggRow(n)+((n.fi||n.nt)?'<div class="mu" style="margin-top:6px">'+(n.fi?n.fi+' filhote(s)':'')+(n.fi&&n.nt?' · ':'')+esc(n.nt||'')+'</div>':'')+'</div>'}).join('')}
+  return'<div class="card nk" onclick="fNinho(\''+n.id+'\')"><div class="nt3"><div class="np">'+pf(m)+'<div class="cl">'+esc(nn(m))+'</div></div><div class="nc">'+nestSvg(n.L)+'<div class="mu">'+(n.d1&&dN(n)>=0?'Dia '+dN(n)+' · ':'')+(n.on?'Ativo':'Encerrado')+'</div>'+(n.on?'<button class="tb" onclick="event.stopPropagation();trForm(\''+n.id+'\')">Transferir</button>':'')+'</div><div class="np">'+pf(f)+'<div class="cl">'+esc(nn(f))+'</div></div></div>'+eggRow(n)+chRow(n)+(n.nt?'<div class="mu" style="margin-top:6px">'+esc(n.nt)+'</div>':'')+'</div>'}).join('')}
 function trGroups(n){var g=[],o=ovOwn(n);if(o>0)g.push({k:'own',o:n.id,n:o,t:'Próprios ('+o+')'});ovRec(n).forEach(function(x){g.push({k:'r:'+x.o,o:x.o,n:x.n,t:'↙'+x.L+' ('+x.n+')'})});return g}
 function trForm(id){var o0=ninById(id);if(!o0||!o0.on||phys(o0)<=0){toast('Este ninho não tem ovos');return}if(S.ninhos.filter(function(n){return n.on}).length<2){toast('Precisa de outro ninho ativo');return}
- var act=S.ninhos.filter(function(n){return n.on&&phys(n)>0});
- modal('<h2>Transferir ovos</h2><label>De</label>'+dd('tr_o',act.map(function(n){return[n.id,'Ninho '+esc(n.L)]}),id)+'<label>Ovos</label><div id="tr_gw"></div><label>Quantidade</label><input id="tr_q" type="number" inputmode="numeric" min="1"><label>Para</label><div id="tr_dw"></div><div class="row" style="margin-top:12px"><button onclick="closeM()">Cancelar</button><button class="p" onclick="trDo()">Transferir</button></div>');
- DDC={tr_o:trRef,tr_g:trQ};trRef()}
+ modal('<h2>Transferir ovos · Ninho '+esc(o0.L)+'</h2><input type="hidden" id="tr_o" value="'+id+'"><label>Ovos</label><div id="tr_gw"></div><label>Quantidade</label><input id="tr_q" type="number" inputmode="numeric" min="1"><label>Para</label><div id="tr_dw"></div><div class="row" style="margin-top:12px"><button onclick="closeM()">Cancelar</button><button class="p" onclick="trDo()">Transferir</button></div>');
+ DDC={tr_g:trQ};trRef()}
 function trRef(){var n=ninById($('tr_o').value),g=trGroups(n),d=S.ninhos.filter(function(x){return x.on&&x.id!==n.id});$('tr_gw').innerHTML=dd('tr_g',g.map(function(x){return[x.k,x.t]}),g[0].k);$('tr_dw').innerHTML=dd('tr_d',d.map(function(x){return[x.id,'Ninho '+esc(x.L)]}),d[0].id);trQ()}
 function trQ(){var n=ninById($('tr_o').value),g=trGroups(n).filter(function(x){return x.k===$('tr_g').value})[0];$('tr_q').max=g?g.n:1;$('tr_q').value=1}
 function trDo(){var so=ninById($('tr_o').value),dn=ninById($('tr_d').value),k=$('tr_g').value,q=Math.floor(+$('tr_q').value);
@@ -300,11 +334,11 @@ function vNinhosOld(){var h='<button class="p" style="width:100%;margin-bottom:1
 function fNinho(id,cid){var n=id?S.ninhos.find(function(x){return x.id===id}):{c:cid,on:true};
  if(!S.casais.length){toast('Forme um casal primeiro');return}
  modal('<h2>'+(id?'Editar ninho '+esc(n.L||''):'Novo ninho')+'</h2><label>Casal</label>'+dd('n_c',S.casais.map(function(c){return[c.id,cp(c)]}),n.c||S.casais[0].id)+''+
- '<div class="row"><div><label>Ovos próprios</label><input id="n_o" type="number" min="0" value="'+(n.ov||'')+'"></div><div><label>Filhotes</label><input id="n_f" type="number" min="0" value="'+(n.fi||'')+'"></div></div>'+
+ '<label>Ovos próprios</label><input id="n_o" type="number" min="0" value="'+(Math.max(0,(n.ov||0)-(n.hn||0))||'')+'">'+
  '<label>Data do 1º ovo (opcional)</label>'+egD(n.d1)+
  '<label>Anotação</label><input id="n_n" value="'+esc(n.nt||'')+'"><label><input id="n_a" type="checkbox" style="width:auto" '+(n.on?'checked':'')+'> Ninho ativo (casal está em ninho)</label>'+
- '<div class="row" style="margin-top:10px"><button onclick="closeM()">Cancelar</button>'+(id?'<button class="d" onclick="S.ninhos=S.ninhos.filter(function(x){return x.id!==\''+id+'\'});save();closeM();render()">Excluir</button>':'')+'<button class="p" onclick="sNinho(\''+(id||'')+'\')">Salvar</button></div>')}
-function sNinho(id){var dv=readE();if(dv===null){toast('Data inválida');return}var ov0=+$('n_o').value||0,cur0=id?ninById(id):null;if(cur0&&ov0<ovOut(cur0)){toast('Há ovos deste ninho em outro ninho');return}var o=id?S.ninhos.find(function(x){return x.id===id}):{id:uid()};o.c=$('n_c').value;o.ov=+$('n_o').value||0;o.fi=+$('n_f').value||0;o.nt=$('n_n').value.trim();var d0=o.d1||'';o.d1=dv;if(o.d1!==d0){o.s18=o.s25=o.p18=o.p25=false}o.on=$('n_a').checked;
+ '<div class="row" style="margin-top:10px"><button onclick="closeM()">Cancelar</button>'+(id?'<button class="d" onclick="if(!temCh(function(x){return x.id===\''+id+'\'}))dN0(\''+id+'\')">Excluir</button>':'')+'<button class="p" onclick="sNinho(\''+(id||'')+'\')">Salvar</button></div>')}
+function sNinho(id){var dv=readE();if(dv===null){toast('Data inválida');return}var ov0=+$('n_o').value||0,cur0=id?ninById(id):null;if(cur0&&ov0<ovOut(cur0)){toast('Há ovos deste ninho em outro ninho');return}var o=id?S.ninhos.find(function(x){return x.id===id}):{id:uid()};o.c=$('n_c').value;o.ov=ov0+(o.hn||0);o.nt=$('n_n').value.trim();var d0=o.d1||'';o.d1=dv;if(o.d1!==d0){o.s18=o.s25=o.p18=o.p25=false}o.on=$('n_a').checked;
  if(!id){o.L=nextLetter();o.rc={};S.ninhos.push(o)}save();closeM();tab='ninhos';render();toast('Salvo ✓')}
 function vBkp(){var lb=+localStorage.getItem(KB)||0,pv=localStorage.getItem(KP);
  return'<div class="card" style="display:block"><b>📋 Copiar e colar (alternativa)</b><p class="mu">Seus dados ficam salvos neste aparelho/navegador. Se limpar os dados do navegador ou trocar de celular, eles somem. Por isso, copie o backup e cole em um lugar seguro (Notas, e-mail para você mesmo, WhatsApp “Eu”).</p>'+
@@ -316,7 +350,7 @@ function cb(fotos){var d=JSON.parse(JSON.stringify(S));if(!fotos)d.aves.forEach(
  var ok=function(){toast('Backup copiado ✓');render()};
  var fb=function(){modal('<h2>Copie o texto</h2><textarea id="bt" rows="8" readonly>'+esc(s)+'</textarea><div class="row"><button class="p" onclick="$(\'bt\').select();document.execCommand(\'copy\');closeM();toast(\'Copiado ✓\')">Selecionar e copiar</button><button onclick="closeM();render()">Fechar</button></div>')};
  try{navigator.clipboard.writeText(s).then(ok,fb)}catch(e){fb()}}
-function rest(){var t=$('rs').value.trim(),o;try{o=JSON.parse(t).data;if(!o.aves||!o.casais||!o.ninhos)throw 0}catch(e){toast('Texto de backup inválido');return}
+function rest(t){var o;t=String(t||'').trim();try{o=JSON.parse(t).data;if(!o.aves||!o.casais||!o.ninhos)throw 0}catch(e){toast('Arquivo de backup inválido');return}
  conf('Substituir os dados atuais pelo backup?',function(){try{localStorage.setItem(KP,JSON.stringify(S))}catch(e){}
   o.aves.forEach(function(a){if(!a.foto){var x=B(a.id);if(x&&x.foto)a.foto=x.foto}});S=o;save();render();toast('Restaurado ✓')})}
 function undo(){try{S=JSON.parse(localStorage.getItem(KP));save();localStorage.removeItem(KP);render();toast('Restauração desfeita')}catch(e){}}
@@ -336,7 +370,7 @@ function vGal(){
  var h='<div class="row"><input id="qs" type="search" placeholder="Buscar anilha ou nome" value="'+esc(q)+'" oninput="q=this.value;var p=this.selectionStart;render();var e=$(\'qs\');e.focus();e.setSelectionRange(p,p)"><button class="p" style="flex:none;margin:3px 0 10px" onclick="fAve()">+ Ave</button></div>';h+=chips();FRc=FRg;
  if(!S.aves.length)return h+'<p class="mu">Nenhuma ave ainda. Toque em “+ Ave” para cadastrar a primeira, com anilha e foto.</p>';
  if(!l.length)return h+'<p class="mu">Nenhuma ave encontrada.</p>';
- return h+'<div class="gal">'+l.map(function(a,i){return'<div class="gt" onclick="dAve(\''+a.id+'\')">'+(a.foto?'<img src="'+a.foto+'">':'<div class="ph'+((a.sexo==='F'||(a.sexo!=='M'&&i%2))?' b':'')+'">'+IC.p+'</div>')+sbs(sx(a))+'<div class="gl">'+(a.anilha?esc(a.anilha):(a.nome?esc(a.nome):'Sem anilha'))+'</div>'+gi(a)+'</div>'}).join('')+'</div>'}
+ return h+'<div class="gal">'+l.map(function(a,i){return'<div class="gt" onclick="dAve(\''+a.id+'\')">'+(a.foto?'<img src="'+a.foto+'">':'<div class="ph'+((a.sexo==='F'||(a.sexo!=='M'&&i%2))?' b':'')+'">'+IC.p+'</div>')+sbs(sx(a))+nlb(nLet(a.id))+'<div class="gl">'+(a.anilha?esc(a.anilha):(a.nome?esc(a.nome):'Sem anilha'))+'</div>'+gi(a)+'</div>'}).join('')+'</div>'}
 function gi(a){var n=nN(a.nasc);if(!n)return'';var p=n.split('-'),d=new Date(),t=(d.getFullYear()-p[0])*12+(d.getMonth()+1-(+p[1]||1));if(p[2]&&d.getDate()<+p[2])t--;if(t<0)return'';var A=Math.floor(t/12),M=t%12,r=t<1?'<1 mês':A<1?M+(M>1?' meses':' mês'):A+(A>1?' anos':' ano')+(M?' '+M+'m':'');return'<div class="gi">'+(p.length<3?'~':'')+r+'</div>'}
 function vGalOld(){
  if(!S.aves.length)return'<p class="mu">Nenhuma ave ainda. Cadastre na aba Aves.</p>';
@@ -347,7 +381,7 @@ function vVenda(){var l=S.aves.filter(function(a){return a.vd});
  if(!l.length)h+='<p class="mu">Nenhuma ave marcada para venda.</p>';
  h+=l.map(function(a){return'<div class="card c" onclick="fVenda(\''+a.id+'\')">'+av(a)+'<div class="grow"><b>'+nm(a)+'</b> '+sx(a)+'<div class="mu">'+(a.vp?esc(a.vp):'Sem preço/anotação')+'</div></div><button onclick="event.stopPropagation();vendeu(\''+a.id+'\')">Vendido</button></div>'}).join('');
  return h+'<div class="vdl"><a class="l" onclick="vendidos()">Vendidos'+(V().length?' ('+V().length+')':'')+'</a></div>'}
-function vendeu(id){if(!B(id))return;conf('Marcar como vendido?',function(){var a=B(id);if(!a)return;a.par=S.casais.filter(function(c){return c.m===id||c.f===id}).map(function(c){return c.m===id?c.f:c.m});var g=S.casais.filter(function(c){return c.m===id||c.f===id}).map(function(c){return c.id});S.casais=S.casais.filter(function(c){return g.indexOf(c.id)<0});S.ninhos=S.ninhos.filter(function(n){return g.indexOf(n.c)<0});S.aves=S.aves.filter(function(x){return x.id!==id});a.sold=true;V().push(a);save();render();toast('Vendido ✓')})}
+function vendeu(id){if(!B(id)||temCh(function(n,c){return c.m===id||c.f===id}))return;conf('Marcar como vendido?',function(){var a=B(id);if(!a)return;a.par=S.casais.filter(function(c){return c.m===id||c.f===id}).map(function(c){return c.m===id?c.f:c.m});var g=S.casais.filter(function(c){return c.m===id||c.f===id}).map(function(c){return c.id});S.casais=S.casais.filter(function(c){return g.indexOf(c.id)<0});S.ninhos=S.ninhos.filter(function(n){return g.indexOf(n.c)<0});S.aves=S.aves.filter(function(x){return x.id!==id});a.sold=true;V().push(a);save();render();toast('Vendido ✓')})}
 function vendidos(){var l=V();if($('pk').style.display!=='flex')PKp=FRc;$('pk').innerHTML='<div><h2 style="margin-top:0">Vendidos</h2>'+(l.length?'<div class="gal">'+l.map(function(a,i){var b=(a.sexo==='F'||(a.sexo!=='M'&&i%2))?' b':'';return'<div class="gt" onclick="vOpen(\''+a.id+'\')">'+(a.foto?'<img src="'+a.foto+'">':'<div class="ph'+b+'">'+IC.p+'</div>')+sbs(sx(a))+'<div class="gl">'+esc(a.vp||'—')+'</div></div>'}).join('')+'</div>':'<p class="mu">Nenhuma ave vendida.</p>')+'<div class="row" style="margin-top:12px"><button onclick="pkClose()">Fechar</button></div></div>';$('pk').style.display='flex'}
 function vOpen(id){var a=V().find(function(x){return x.id===id});if(!a)return;pkClose();hs=[];dFam(a)}
 function vVendaOld(){
@@ -362,19 +396,19 @@ function fVenda(id){var a=id?B(id):null;FRc=function(){if($('s_v'))sq('v',1)};
 function sVenda(id,rm){var a=B(id||$('v_a').value);if(!a){toast('Escolha uma ave');return}if(rm){a.vd=false;a.vp=''}else{a.vd=true;a.vp=$('v_p').value.trim()}save();closeM();tab='venda';render();toast('Salvo ✓')}
 var DL=null;try{claude.use('downloads').then(function(d){DL=d},function(){})}catch(e){}
 function dstr(){var d=new Date();return d.getFullYear()+'-'+('0'+(d.getMonth()+1)).slice(-2)+'-'+('0'+d.getDate()).slice(-2)}
-function dl(name,data,done){if(!DL){try{var b=new Blob([data],{type:name.slice(-4)==='json'?'application/json':'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},800);if(done)done();toast('Arquivo salvo ✓')}catch(e){toast('Não foi possível baixar.')}return}DL.save({filename:name,data:data}).then(function(){if(done)done();toast('Arquivo salvo ✓')},function(e){if(!e||e.code!=='declined')toast('Não foi possível baixar. Use “copiar e colar” abaixo.')})}
+function dl(name,data,done){if(!DL){try{var b=new Blob([data],{type:name.slice(-4)==='json'?'application/json':'text/plain;charset=utf-8'}),u=URL.createObjectURL(b),a=document.createElement('a');a.href=u;a.download=name;document.body.appendChild(a);a.click();setTimeout(function(){a.remove();URL.revokeObjectURL(u)},800);if(done)done();toast('Arquivo salvo ✓')}catch(e){toast('Não foi possível baixar.')}return}DL.save({filename:name,data:data}).then(function(){if(done)done();toast('Arquivo salvo ✓')},function(e){if(!e||e.code!=='declined')toast('Não foi possível baixar.')})}
 function vBkpNovo(){var lb=+localStorage.getItem(KB)||0,pv=localStorage.getItem(KP);
  return'<div class="card bk"><div class="bt">Fazer backup</div><div class="mu">Último: <b>'+(lb?new Date(lb).toLocaleDateString('pt-BR'):'nunca')+'</b></div><div class="row"><button class="p" onclick="dlBkp()">Baixar backup</button><button onclick="dlTxt()">Baixar texto</button></div></div>'+
- '<div class="card bk"><div class="bt">Restaurar</div><input type="file" accept=".json,application/json" onchange="rf(this)" style="margin-bottom:8px"><textarea id="rs" rows="3" placeholder="Ou cole o backup aqui"></textarea><div class="row"><button class="p" onclick="rest()">Restaurar</button>'+(pv?'<button onclick="undo()">Desfazer</button>':'')+'</div></div>'+ntCard()+(window.CLOUD?CLOUD.card():'')+frCard()}
+ '<div class="card bk"><div class="bt">Restaurar</div><input type="file" accept=".json,application/json" onchange="rf(this)" style="margin-bottom:8px">'+(pv?'<div class="row"><button onclick="undo()">Desfazer</button></div>':'')+'</div>'+ntCard()+(window.CLOUD?CLOUD.card():'')+frCard()}
 function dlBkp(){dl('viveiro-backup-'+dstr()+'.json',JSON.stringify({app:'viveiro',v:1,data:S}),function(){try{localStorage.setItem(KB,Date.now())}catch(e){}render()})}
-function rf(i){var f=i.files[0];if(!f)return;var r=new FileReader();r.onload=function(){$('rs').value=r.result;rest()};r.onerror=function(){toast('Não foi possível ler o arquivo')};r.readAsText(f)}
+function rf(i){var f=i.files[0];if(!f)return;var r=new FileReader();r.onload=function(){rest(r.result)};r.onerror=function(){toast('Não foi possível ler o arquivo')};r.readAsText(f)}
 function dlTxt(){var L=[],an=function(b){return b?(b.anilha?'anilha '+b.anilha:'(sem anilha)'):'desconhecido'},sw=function(b){return b.sexo==='M'?'macho':b.sexo==='F'?'fêmea':'sexo não informado'};
  L.push('VIVEIRO - RELATÓRIO PARA LEITURA','Gerado em '+new Date().toLocaleDateString('pt-BR'),'','RESUMO','Aves: '+S.aves.length,'Casais: '+S.casais.length,'Casais em ninho: '+S.ninhos.filter(function(n){return n.on}).length,'','=== AVES ===','');
  S.aves.forEach(function(a){var p=B(a.pai),m=B(a.mae),pr=S.casais.filter(function(c){return c.m===a.id||c.f===a.id}).map(function(c){return an(B(c.m===a.id?c.f:c.m))}),fl=filhos(a.id).map(an);L.push(an(a).toUpperCase()+' - '+sw(a));if(a.nome)L.push('  Nome: '+a.nome);if(a.esp)L.push('  Espécie: '+a.esp);if(a.mut)L.push('  Mutação: '+a.mut);if(a.nasc)L.push('  Nascimento: '+fN(a.nasc)+(idade(a.nasc)?' ('+idade(a.nasc)+')':''));L.push('  Pai: '+an(p)+' | Mãe: '+an(m));L.push('  Par: '+(pr.length?pr.join(', '):'nenhum'));L.push('  Filhotes: '+(fl.length?fl.join(', '):'nenhum'));if(a.vd)L.push('  À VENDA'+(a.vp?': '+a.vp:''));if(a.obs)L.push('  Obs.: '+a.obs);L.push('  Foto: '+(a.foto?'sim (no arquivo .json)':'não'));L.push('')});
  L.push('=== CASAIS ===','');
  S.casais.forEach(function(c){var fl=S.aves.filter(function(a){return a.pai===c.m&&a.mae===c.f}).map(an);L.push(an(B(c.m))+' (macho) + '+an(B(c.f))+' (fêmea)'+(emNinho(c)?' - EM NINHO':''));L.push('  Filhotes cadastrados: '+(fl.length?fl.join(', '):'nenhum'));L.push('')});
  L.push('=== NINHOS ===','');
- S.ninhos.forEach(function(n){var c=S.casais.find(function(x){return x.id===n.c});L.push((c?an(B(c.m))+' + '+an(B(c.f)):'casal removido')+' - '+(n.on?'ativo':'encerrado'));L.push('  Ovos: '+(n.ov||0)+' | Filhotes: '+(n.fi||0));if(n.nt)L.push('  Anotação: '+n.nt);L.push('')});
+ S.ninhos.forEach(function(n){var c=S.casais.find(function(x){return x.id===n.c});L.push((c?an(B(c.m))+' + '+an(B(c.f)):'casal removido')+' - '+(n.on?'ativo':'encerrado'));L.push('  Ovos: '+phys(n)+' | Filhotes no ninho: '+(n.ch||[]).length);if(n.nt)L.push('  Anotação: '+n.nt);L.push('')});
  L.push('=== À VENDA ===','');var v=S.aves.filter(function(a){return a.vd});if(!v.length)L.push('Nenhuma');v.forEach(function(a){L.push(an(a)+' - '+sw(a)+(a.vp?' - '+a.vp:''))});
  L.push('','=== VENDIDOS ===','');if(!V().length)L.push('Nenhum');V().forEach(function(a){L.push(nn(a)+' - '+sw(a)+(a.vp?' - '+a.vp:''))});
  L.push('','Para restaurar no site use o arquivo de backup .json. Este texto é só para leitura e não leva as fotos.');
@@ -385,7 +419,7 @@ function aid(el){var c=el&&el.closest?el.closest('[onclick^="dAve("]'):null;if(!
 function tgl(id){if(sel[id])delete sel[id];else sel[id]=1;render()}
 function selUI(){if(!selOn())return;var n=Object.keys(sel).length;$('app').insertAdjacentHTML('afterbegin','<div class="sbar"><b>'+n+' selecionada'+(n>1?'s':'')+'</b><button onclick="selSell()">🏷️ Vender</button><button class="d" onclick="selDel()">🗑️ Excluir</button><button onclick="sel={};render()">✖</button></div>');var els=$('app').querySelectorAll('[onclick^="dAve("]');for(var i=0;i<els.length;i++){if(sel[aid(els[i])])els[i].classList.add('sl')}}
 function selSell(){var n=0;Object.keys(sel).forEach(function(id){var a=B(id);if(a){a.vd=true;n++}});sel={};save();render();toast(n+' ave(s) marcada(s) à venda')}
-function selDel(){var ids=Object.keys(sel),n=ids.length;conf('Excluir '+n+' ave'+(n>1?'s':'')+'? Isso não pode ser desfeito.',function(){sel={};ids.forEach(function(id){delAve(id)});toast(n+' excluída(s)')})}
+function selDel(){var ids=Object.keys(sel),n=ids.length;if(temCh(function(x,c){return sel[c.m]||sel[c.f]}))return;conf('Excluir '+n+' ave'+(n>1?'s':'')+'? Isso não pode ser desfeito.',function(){sel={};ids.forEach(function(id){delAve(id)});toast(n+' excluída(s)')})}
 (function(){var ap=$('app');ap.addEventListener('pointerdown',function(e){if(selOn())return;if(e.pointerType==='mouse'&&e.button!==0)return;var id=aid(e.target);if(!id)return;lpX=e.clientX;lpY=e.clientY;clearTimeout(lpTm);lpTm=setTimeout(function(){sel[id]=1;lpT=Date.now();render();try{if(navigator.vibrate)navigator.vibrate(30)}catch(x){}},500)});
  ap.addEventListener('pointermove',function(e){if(Math.abs(e.clientX-lpX)>10||Math.abs(e.clientY-lpY)>10)clearTimeout(lpTm)});
  ['pointerup','pointercancel','pointerleave'].forEach(function(t){ap.addEventListener(t,function(){clearTimeout(lpTm)})});
@@ -396,7 +430,66 @@ var SC='<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 400 340" preserveAs
 document.documentElement.style.background='#F5EBD6';
 IC.i=W('<rect x="3" y="4" width="18" height="16" rx="3"/><circle cx="9" cy="10" r="1.6"/><path d="M4 18l5-5 4 4 3-3 5 5"/>');document.body.insertAdjacentHTML('beforeend','<div id="pk"></div><div id="z" onclick="this.style.display=\'none\'"></div>');
 load();render();ninNt();if('serviceWorker' in navigator)navigator.serviceWorker.register('./sw.js').catch(function(){});setInterval(ninNt,60000);document.addEventListener('visibilitychange',function(){if(!document.hidden){ninNt();render()}});
-</script><div id="lg"><div class="lgc"><img src="icon-192.png" alt=""><div class="lgt">Meu Viveiro</div><button class="p" onclick="CLOUD&&CLOUD.login()">Entrar com Google</button><a class="l" onclick="CLOUD&&CLOUD.skip()">Usar sem conta</a></div></div>
+</script><style>
+#mm{position:fixed;inset:0;z-index:19;display:none;overflow:auto;background:linear-gradient(#F7EDD8,#EDE0C4);color:#3E2F1F;padding:calc(12px + env(safe-area-inset-top,0px)) 12px calc(24px + env(safe-area-inset-bottom,0px))}
+#mm .h{display:flex;justify-content:space-between;align-items:center}#mm h2{margin:0;font-size:24px;color:#1E3A1E}#mm h3{font-size:14px;color:#1E3A1E;margin:18px 0 8px}
+#mm button{background:#FFF8E8;border:1px solid #D8C08E;color:#5C3412;font-weight:700;border-radius:99px;padding:8px 12px;font-size:13px}#mm button.on{background:#243E16;border-color:#243E16;color:#fff}
+#mm .r{display:flex;flex-wrap:wrap;gap:6px;margin-top:10px}
+.mx{overflow-x:auto;background:linear-gradient(#FFF8E8,#F6EAD0);border:1px solid #E6D4AE;box-shadow:0 4px 10px rgba(92,52,18,.18);border-radius:22px;padding:14px 8px}.mt{display:flex;flex-direction:column;align-items:center;width:max-content;margin:0 auto}
+.mpa{display:flex;align-items:flex-end;gap:10px;border-bottom:2px solid #8E5A2E;padding:0 4px 8px}.ml{width:2px;height:10px;background:#8E5A2E}
+.mb{position:relative;width:50px;height:50px;border-radius:50%;border:3px dashed #5C3412;flex:none;margin:0 9px}.mb.M{border:3px solid #1F6FB5}.mb.F{border:3px solid #D6244A}.mb img,.mb svg{width:100%;height:100%;border-radius:50%;object-fit:cover;display:block}
+.mg{position:absolute;right:-14px;bottom:-5px;display:flex;flex-direction:column;align-items:flex-end}.mg i{background:#fff;color:#5C3412;border:1px solid #D8C08E;font-style:normal;font-size:9px;font-weight:800;border-radius:99px;padding:0 4px;line-height:13px;white-space:nowrap}
+.ms{font-size:10px;color:#6F5A3F;text-align:center;margin-top:3px;min-height:12px}.mr{display:flex;align-items:center;gap:6px;margin-bottom:8px}.mr .mb{margin:0 6px 0 0}
+</style>
+<div id="mm"></div>
+<script>
+(function(){
+var LOC=[{k:'cb',t:'CB',z:0,re:/cara ?branca|\bcb\b|albin/},{k:'pe',t:'Pérola',z:1,re:/p[eé]rola/},{k:'lu',t:'Lutino',z:1,re:/lutin|albin/}];
+/* novos objetivos: acrescentar aqui */
+var GOALS=[{k:'cbp',t:'Cara Branca Pérola',need:['cb','pe']}];
+var POL=['Bloquear Parentesco','Aceitar Consanguinidade','Com Aves emprestadas'];
+var cfg;try{cfg=JSON.parse(localStorage.getItem('viveiro_mapa'))}catch(e){}cfg=cfg||{g:'cbp',p:0,sx:{}};
+var mm=document.getElementById('mm'),all,by;
+function keep(){try{localStorage.setItem('viveiro_mapa',JSON.stringify(cfg))}catch(e){}}
+function birds(){var L=S.aves.map(function(a){return{a:a,live:gk(a)==='c',ed:a.sexo==='?'}}).concat(V().map(function(a){return{a:a}}));
+ chAll().forEach(function(x){var c=x.c,P=function(i){return B(i)||V().find(function(q){return q.id===i})};if([P(c.m),P(c.f)].some(function(q){return q&&gk(q)==='c'}))L.push({a:{id:c.id,sexo:'?',pai:c.m,mae:c.f,foto:c.foto,mut:''},live:1,ed:1})});
+ by={};L.forEach(function(b){b.id=b.a.id;b.s=b.ed?(cfg.sx[b.id]||'?'):b.a.sexo;by[b.id]=b});return L}
+function infer(){all.forEach(function(b){var t=String(b.a.mut||'').toLowerCase(),i=t.search(/port|\//),vis=i<0?t:t.slice(0,i),car=i<0?'':t.slice(i);b.v={};b.d={};
+  LOC.forEach(function(l){var v=l.re.test(vis),h=l.re.test(car);b.v[l.k]=v;b.d[l.k]=l.z&&b.s==='F'?(v?[1]:[0]):v?(!l.z?[2]:b.s==='M'?[2]:[1,2]):h?[1]:[0,1]})});
+ var gm=function(v){return v===0?[0]:v===1?[0,1]:[1]};
+ for(var n=0,ch=true;ch&&n<8;n++){ch=false;all.forEach(function(c){var f=by[c.a.pai],m=by[c.a.mae];if(!f&&!m)return;LOC.forEach(function(l){var k=l.k,F=f?f.d[k]:[0,1,2],M=m?m.d[k]:(l.z?[0,1]:[0,1,2]),okF={},okM={},okC={};
+   F.forEach(function(x){M.forEach(function(y){gm(x).forEach(function(a){(l.z?[y?1:0]:gm(y)).forEach(function(b){var r=[];if(!l.z)r=[a+b];else{if(c.s!=='F')r.push(a+b);if(c.s!=='M')r.push(a)}r.forEach(function(z){if(c.d[k].indexOf(z)>-1){okF[x]=okM[y]=okC[z]=1}})})})})});
+   [[c,okC],[f,okF],[m,okM]].forEach(function(p){if(!p[0])return;var d=p[0].d[k].filter(function(v){return p[1][v]});if(d.length&&d.length<p[0].d[k].length){p[0].d[k]=d;ch=true}})})})}}
+function tags(b){var r=[];LOC.forEach(function(l){if(b.v[l.k])return;var d=b.d[l.k];if(Math.min.apply(0,d)>0)r.push(l.t);else if(Math.max.apply(0,d)>0&&[by[b.a.pai],by[b.a.mae]].some(function(p){return p&&Math.min.apply(0,p.d[l.k])>0}))r.push(l.t+'?')});return r}
+function anc(id,o,n){if(!id||o[id]||n>4)return o;o[id]=1;var b=by[id];if(b){anc(b.a.pai,o,n+1);anc(b.a.mae,o,n+1)}return o}
+function rel(a,b){return Object.keys(a.an).some(function(k){return b.an[k]})}
+function vis(g,s,l){return g[l.k]>=(l.z&&s==='F'?1:2)}
+function solve(pol){var best={},list=[];
+ function cost(n){return n.e*1000+n.gen*100+n.w*10-n.pr}
+ function add(n){var k=n.s+LOC.map(function(l){return n.g[l.k]}),a=best[k]=best[k]||[],sig=Object.keys(n.an).sort().join();if(a.some(function(x){return x.sig===sig&&cost(x)<=cost(n)}))return;n.sig=sig;a.push(n);a.sort(function(x,y){return cost(x)-cost(y)});if(a.length>4)a.pop()}
+ all.forEach(function(b){if(!b.live)return;(b.s==='?'?['M','F']:[b.s]).forEach(function(s){var g={};LOC.forEach(function(l){var x=Math.min.apply(0,b.d[l.k]);if(b.v[l.k])x=l.z&&s==='F'?1:2;g[l.k]=l.z&&s==='F'?Math.min(x,1):x});add({s:s,g:g,gen:0,pr:1,w:0,e:0,an:anc(b.id,{},0),b:b,se:b.s==='?'?s:''})})});
+ if(pol===2){var i=0;['cb','pe'].forEach(function(m){['M','F'].forEach(function(s){var g={cb:0,pe:0,lu:0},an={};g[m]=m==='pe'&&s==='F'?1:2;an['x'+(++i)]=1;add({s:s,g:g,gen:0,pr:1,w:0,e:1,an:an,emp:1})})})}
+ for(var G=1;G<=4;G++){list=[];for(var k in best)list=list.concat(best[k]);var M=list.filter(function(n){return n.s==='M'}),F=list.filter(function(n){return n.s==='F'});
+  M.forEach(function(m){F.forEach(function(f){if(Math.max(m.gen,f.gen)!==G-1||(m.b&&m.b===f.b))return;var r=rel(m,f);if(r&&pol!==1)return;
+   ['M','F'].forEach(function(s){var out=[{g:{},p:1}];LOC.forEach(function(l){var gam=function(v){return v===0?{0:1}:v===1?{0:.5,1:.5}:{1:1}},a=gam(m.g[l.k]),b=l.z?(s==='F'?{0:1}:gam(f.g[l.k]?2:0)):gam(f.g[l.k]),d={},nx=[];for(var x in a)for(var y in b)d[+x+ +y]=(d[+x+ +y]||0)+a[x]*b[y];out.forEach(function(o){for(var v in d){var g=Object.assign({},o.g);g[l.k]=+v;nx.push({g:g,p:o.p*d[v]})}});out=nx});
+    out.forEach(function(o){var an=Object.assign({},m.an,f.an);add({s:s,g:o.g,gen:G,pr:o.p,w:(r?1:0)+m.w+f.w,r:r,e:Object.keys(an).filter(function(k){return k[0]==='x'}).length,an:an,m:m,f:f})})})})})}
+ return function(goal,s){var r=null;for(var k in best){var n=best[k][0];if(n.s===s&&LOC.every(function(l){return vis(n.g,s,l)===(goal.need.indexOf(l.k)>-1)})&&(!r||cost(n)<cost(r)))r=n}return r}}
+function svg(g,s){var v={};LOC.forEach(function(l){v[l.k]=vis(g,s,l)});var body=v.lu?(v.cb?'#fff':'#F7E27A'):v.pe?(v.cb?'#C9CBD3':'#F2D75C'):'#8B8F9B',head=v.cb?'#fff':'#FFE04A';
+ return'<svg viewBox="0 0 40 40"><rect width="40" height="40" fill="#C8D6A8"/><ellipse cx="21" cy="30" rx="13" ry="12" fill="'+body+'"/><circle cx="19" cy="15" r="9" fill="'+head+'"/><path d="M19 7q2-8 9-6-5 2-5 8z" fill="'+head+'"/>'+(v.cb?'':'<circle cx="22" cy="17" r="3" fill="#F08A2E"/>')+'<circle cx="17" cy="13" r="1.5" fill="'+(v.lu?'#B3263A':'#222')+'"/><path d="M11 15l-4 3 5 1z" fill="#D9C7A0"/>'+(v.pe&&!v.lu?'<g fill="'+(v.cb?'#fff':'#FFF6BF')+'" stroke="#777" stroke-width=".4"><circle cx="17" cy="28" r="2"/><circle cx="24" cy="26" r="2"/><circle cx="22" cy="33" r="2"/><circle cx="29" cy="31" r="2"/></g>':'')+'</svg>'}
+function ball(s,inner,tg){return'<div class="mb '+s+'">'+inner+'<span class="mg">'+tg.map(function(t){return'<i>'+t+'</i>'}).join('')+'</span></div>'}
+function real(b,s){var g={};LOC.forEach(function(l){g[l.k]=b.v[l.k]?2:0});return ball(s,b.a.foto?'<img src="'+b.a.foto+'">':svg(g,s),tags(b))}
+function tree(n){var in_,sub;if(n.b){in_=real(n.b,n.s);sub=n.se?'Se '+(n.se==='M'?'♂':'♀'):''}else{var tg=LOC.filter(function(l){return n.g[l.k]&&!vis(n.g,n.s,l)}).map(function(l){return l.t});in_=ball(n.s,svg(n.g,n.s),tg);sub=n.emp?'emprestada':Math.round(n.pr*100)+'%'+(n.r?' ⚠️':'')}
+ return'<div class="mt">'+(n.m?'<div class="mpa">'+tree(n.m)+tree(n.f)+'</div><div class="ml"></div>':'')+in_+'<div class="ms">'+sub+'</div></div>'}
+function draw(){all=birds();infer();var goal=GOALS.find(function(g){return g.k===cfg.g})||GOALS[0],f=solve(cfg.p),alt=null;
+ var h='<div class="h"><h2>Mapa de Mutação</h2><button data-x="1">✕</button></div><div class="r">'+GOALS.map(function(g){return'<button class="'+(g===goal?'on':'')+'" data-g="'+g.k+'">'+g.t+'</button>'}).join('')+'</div><div class="r">'+POL.map(function(p,i){return'<button class="'+(cfg.p===i?'on':'')+'" data-p="'+i+'">'+p+'</button>'}).join('')+'</div>';
+ ['M','F'].forEach(function(s){var n=f(goal,s);h+='<h3>'+(s==='M'?'♂':'♀')+' '+goal.t+'</h3>';if(n)h+='<div class="mx">'+tree(n)+'</div>';else{if(cfg.p===0&&!alt)alt=solve(1);h+='<div class="mx">'+(alt&&alt(goal,s)?'Não fecha sem parentes':'Faltam aves')+'</div>'}});
+ var ed=all.filter(function(b){return b.live&&b.ed});if(ed.length)h+='<h3>Sexo</h3>'+ed.map(function(b){return'<div class="mr">'+real(b,b.s==='?'?'':b.s)+[['M','Macho'],['F','Fêmea'],['?','Não sei']].map(function(o){return'<button class="'+(b.s===o[0]?'on':'')+'" data-id="'+b.id+'" data-s="'+o[0]+'">'+o[1]+'</button>'}).join('')+'</div>'}).join('');
+ var y=mm.scrollTop;mm.innerHTML=h;mm.scrollTop=y}
+mm.onclick=function(e){var b=e.target.closest('button');if(!b)return;var d=b.dataset;if(d.x){mm.style.display='none';return}if(d.g)cfg.g=d.g;if(d.p)cfg.p=+d.p;if(d.id)cfg.sx[d.id]=d.s;keep();draw()};
+window.mapa=function(){mm.style.display='block';mm.scrollTop=0;draw()};
+})();
+</script>
+<div id="lg"><div class="lgc"><img src="icon-192.png" alt=""><div class="lgt">Meu Viveiro</div><button class="p" onclick="CLOUD&&CLOUD.login()">Entrar com Google</button><a class="l" onclick="CLOUD&&CLOUD.skip()">Usar sem conta</a></div></div>
 <script type="module">
 import{initializeApp}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-app.js";
 import{getAuth,onAuthStateChanged,signInWithPopup,signInWithRedirect,getRedirectResult,GoogleAuthProvider,signOut}from"https://www.gstatic.com/firebasejs/10.14.1/firebase-auth.js";
