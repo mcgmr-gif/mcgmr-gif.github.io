@@ -4,7 +4,7 @@
         "namespace": "android_app",
         "package_name": "io.github.mcgmr_gif.twa",
         "sha256_cert_fingerprints": ["11:3C:BD:07:83:93:59:3E:9D:7D:7C:F5:67:F5:E4:E8:3E:96:CC:DA:72:C9:25:D3:9E:F8:0A:BA:46:7A:7D:78"]
-      },
+      }},
       "relation": ["delegate_permission/common.handle_all_urls"],
       "target": {
         "namespace": "android_app",
