@@ -1,16 +1,22 @@
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.mcgmr_gif.twa",
-        "sha256_cert_fingerprints": ["11:3C:BD:07:83:93:59:3E:9D:7D:7C:F5:67:F5:E4:E8:3E:96:CC:DA:72:C9:25:D3:9E:F8:0A:BA:46:7A:7D:78"]
-      }
-    }]
-[{
-      "relation": ["delegate_permission/common.handle_all_urls"],
-      "target": {
-        "namespace": "android_app",
-        "package_name": "io.github.mcgmrgif.cinemateca",
-        "sha256_cert_fingerprints": ["C1:46:6B:67:20:B6:49:CC:F9:F3:02:41:50:54:23:68:3E:5B:B6:63:E0:D0:CB:AF:15:0A:B1:21:45:97:53:E4"]
-      }
-    }]
+[
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.mcgmr_gif.twa",
+      "sha256_cert_fingerprints": [
+        "11:3C:BD:07:83:93:59:3E:9D:7D:7C:F5:67:F5:E4:E8:3E:96:CC:DA:72:C9:25:D3:9E:F8:0A:BA:46:7A:7D:78"
+      ]
+    }
+  },
+  {
+    "relation": ["delegate_permission/common.handle_all_urls"],
+    "target": {
+      "namespace": "android_app",
+      "package_name": "io.github.mcgmrgif.cinemateca",
+      "sha256_cert_fingerprints": [
+        "C1:46:6B:67:20:B6:49:CC:F9:F3:02:41:50:54:23:68:3E:5B:B6:63:E0:D0:CB:AF:15:0A:B1:21:45:97:53:E4"
+      ]
+    }
+  }
+]
